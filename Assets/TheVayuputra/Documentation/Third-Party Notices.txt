@@ -1,0 +1,30 @@
+Third-Party Notices (Prism Block Adventure)
+
+This Prism Block Adventure package includes third-party components. Each component remains under its own license.
+
+1) Particle Effect For UGUI (UI Particle)
+- Name: ParticleEffectForUGUI
+- Copyright: Copyright 2018-2024 mob-sakai
+- License: MIT License
+- Included Path: Assets/TheVayuputra/TheVayuputra Core/com.coffee.ui-particle
+- Local License File: Assets/TheVayuputra/TheVayuputra Core/com.coffee.ui-particle/LICENSE.md
+- Project URL: https://github.com/mob-sakai/ParticleEffectForUGUI
+
+2) DOTween
+- Name: DOTween
+- Copyright: Copyright (c) Daniele Giardini, Demigiant
+- License: DOTween license (see official DOTween license page)
+- Included Path: Assets/Plugins/Demigiant/DOTween
+- Local Readme: Assets/Plugins/Demigiant/DOTween/readme.txt
+- License URL: http://dotween.demigiant.com/license.php
+
+3) TextMesh Pro bundled Liberation Sans font data
+- Name: Liberation Sans (TextMesh Pro font data)
+- Copyright: Digitized data copyright (c) 2010 Google Corporation
+- License: SIL Open Font License 1.1
+- Included Path: Assets/TextMesh Pro/Fonts
+- Local License File: Assets/TextMesh Pro/Fonts/LiberationSans - OFL.txt
+
+Notes:
+- Unity packages and Unity-owned components are governed by Unity's applicable terms.
+- Asset Store customers receive this package under the Unity Asset Store End User License Agreement.

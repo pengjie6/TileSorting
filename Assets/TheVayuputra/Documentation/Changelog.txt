@@ -1,0 +1,10 @@
+Jewel Tile Sorting - Changelog
+Version 1.0.2
+- Updated level content with new unique designs
+- Improved level generation and variation
+
+Version 1.0.1
+- Added 2 additional theme variations
+
+Version 1.0.0
+- Initial release.

@@ -1,0 +1,43 @@
+# Unity standard ignores
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emoryCaptures/
+
+# IDE / compiler generated
+*.csproj
+*.sln
+*.suo
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+.vs/
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Unity crash / sys files
+sysinfo.txt
+*.stackdump
+crashlytics-build.properties
+
+# Douyin WebGL build outputs (源文件不包含打包产物)
+/tt-minigame/webgl/
+/tt-minigame/tt-minigame/
+
+# WorkBuddy local workspace data
+/.workbuddy/

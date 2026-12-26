@@ -1,0 +1,223 @@
+Prism Block Adventure - Documentation
+
+1. Package Overview
+Prism Block Adventure is a Unity puzzle template where players move groups of same-color prism blocks between the main grid and temporary slot rows to restore every grid cell to its correct color.
+
+The package includes:
+- Full gameplay scene
+- JSON-based level system
+- Dedicated visual Level Editor scene (paint, fill, shuffle, image import)
+- Core puzzle logic (selection, transfer, completion checks)
+- Multiple ready-to-use themes (Basic Gem, Flowers, Cloth Button)
+- Booster system (Magic Wand, Broom, Magnet)
+- UI flow, save/progression, audio, and ad hooks
+
+2. Supported Unity Version
+- Recommended: Unity 6000.0.67f1 LTS
+- Render Pipeline: Universal Render Pipeline (URP) settings included
+
+3. Folder Structure
+- Assets/TheVayuputra/JewelColorPuzzle
+  Main game package (scene, scripts, prefabs, resources, art, audio).
+- Assets/TheVayuputra/JewelColorPuzzle/Script/Core
+  Core gameplay systems (grid, slots, input, level flow, boosters).
+- Assets/TheVayuputra/JewelColorPuzzle/Script/UI
+  Home, loading, gameplay popup, settings, completion UI.
+- Assets/TheVayuputra/JewelColorPuzzle/Script/Other
+  Game-level systems (GameManager, GameData, SoundManager, DeveloperPanel).
+- Assets/TheVayuputra/JewelColorPuzzle/Resources/Levels
+  Runtime level JSON files.
+- Assets/TheVayuputra/JewelColorPuzzle/Theme
+  Runtime visual themes, including Basic_Gem, Flowers, and Cloth_button.
+- Assets/TheVayuputra/JewelColorPuzzleLevelEditor
+  Standalone visual level editor package (scene, editor scripts, prefabs, GUI icons).
+- Assets/TheVayuputra/TheVayuputra Core
+  Shared support systems (popup system, utilities, ads base integration, UI particle package).
+- Assets/TheVayuputra/Documentation
+  Documentation, changelog, and third-party notices.
+
+4. Key Scene
+- Assets/TheVayuputra/JewelColorPuzzle/Scene/Main.unity
+  Main scene for home, gameplay, and progression flow.
+- Assets/TheVayuputra/JewelColorPuzzleLevelEditor/Scene/LevelEditor.unity
+  Visual level creation and editing scene.
+
+5. Getting Started
+1. Open project in Unity 6000.0.67f1 LTS.
+2. For gameplay test, open scene: Assets/TheVayuputra/JewelColorPuzzle/Scene/Main.unity.
+3. For level authoring, open scene: Assets/TheVayuputra/JewelColorPuzzleLevelEditor/Scene/LevelEditor.unity.
+4. Press Play.
+5. Verify references in runtime LevelManager (GridManager, SlotManager, GameplayManager, BoosterManager, ThemeSetting).
+6. Check runtime level files in:
+   Assets/TheVayuputra/JewelColorPuzzle/Resources/Levels
+
+6. Gameplay Architecture
+Main runtime scripts (Assets/TheVayuputra/JewelColorPuzzle/Script):
+- Core/LevelManager.cs
+  Loads current level JSON, initializes grid/slots, handles level complete flow and progression.
+- Core/GridManager.cs
+  Generates and manages grid cells/items, completion checks, color-complete effects.
+- Core/GridCell.cs
+  Cell state and rules (grid/slot, selectable, correct/incorrect, neighbors).
+- Core/GridItem.cs
+  Jewel visuals, placement animation, and camera/layer switching between grid and slot cameras.
+- Core/GameplayManager.cs
+  Selection logic, flood-fill same-color groups, transfer/move operations, fix helper methods.
+- Core/SlotManager.cs
+  Creates slot rows, handles extra-row feature, slot background/layout, slot cell queries.
+- Core/PlayerInputManager.cs
+  Cell click handling, camera drag/zoom/center, zoom slider integration, level preview render texture.
+- Core/Booster/BoosterManager.cs
+  Booster entry/completion flow and post-booster color completion checks.
+- Other/GameData.cs
+  Persistent data using PlayerPrefs (current level, completed level, settings, booster counts).
+- Other/SoundManager.cs
+  SFX/BGM and gameplay audio events.
+- UI/GamePlayUI.cs
+  In-game controls (zoom reset, extra row, boosters, popup state).
+
+7. Level Data and Workflow
+Level files are loaded from Resources/Levels using format Level_<number>.json.
+Example load path for level 7: Resources/Levels/Level_7.
+
+LevelData schema:
+- gridSize: Vector2Int board size
+- gridData: List<int> target color id per cell (-1 for inactive cell)
+- shuffledGridData: List<int> initial arrangement data (kept for compatibility/conversion workflows)
+- emptyRow: initial slot row count
+
+Recommended workflow (new Level Editor):
+1. Open scene: Assets/TheVayuputra/JewelColorPuzzleLevelEditor/Scene/LevelEditor.unity.
+2. Press Play.
+3. Click New Level (default grid 10x10).
+4. Set grid size (X/Y), then Create Grid if needed.
+5. Paint layout using tools:
+   Pen: paint selected color.
+   Eraser: clear cell to -1.
+   Fill: flood fill connected region.
+   Right mouse click/drag also erases.
+6. Set Empty Row slider (slot row count used at runtime).
+7. Click Generate Shuffle Data.
+8. (Optional) Switch to Shuffle view and swap shuffled prism blocks by clicking two cells.
+9. Validate status must show "Valid Level".
+10. Save Level (JSON).
+
+Image-to-level workflow:
+1. Open Image Generator popup in LevelEditor scene.
+2. Load PNG/JPG/JPEG (max 2048x2048).
+3. Set Max grid size.
+4. Generate Level (keeps source aspect ratio and maps pixels to nearest theme color).
+5. Generate Shuffle Data, validate, then save JSON.
+
+Manual JSON workflow (still supported):
+1. Create or edit JSON level files directly.
+2. Save as Level_#.json in Assets/TheVayuputra/JewelColorPuzzle/Resources/Levels.
+3. Enter Play Mode in Main scene and test the level.
+
+Notes:
+- LevelManager supports repeat cycling using totalLevel and repeatLevelFrom.
+- Keep JSON array lengths aligned with gridSize.x * gridSize.y.
+- Save is blocked for invalid levels in Level Editor.
+
+8. Level Conversion Utility
+- Script: Assets/TheVayuputra/JewelColorPuzzle/Script/LevelConverterTool.cs
+- Use context menu: Convert Level JSONs
+- Purpose: convert old symbol-based level JSON into current LevelData format.
+
+9. Customization Guide
+9.1 Theme and Jewel Visuals
+- Configure theme mapping via ThemeSetting and ColorData assets.
+- GridCell uses cell sprite by target color.
+- GridItem swaps picked/completed sprites based on correctness.
+- Included themes:
+  Basic_Gem: default jewel/gem visual style.
+  Flowers: flower visual style with its own cell/item prefabs and GridItemFlower behavior.
+  Cloth_button: new cloth button visual style with its own cell/item prefabs and GridItemClothButton behavior.
+- Theme folders are stored in:
+  Assets/TheVayuputra/JewelColorPuzzle/Theme
+- Each theme contains its own ThemeSetting asset, ColorData assets, item sprites, and prefabs.
+- ThemeSetting should reference the matching gridCellPrefab, gridItemPrefab, and colorDataList for that theme.
+- Theme color ids use the same level data values, so existing levels can be played with any included theme.
+- The developer panel Change Theme button cycles through the ThemeSetting assets assigned in DeveloperPanel.themeSettings.
+- To add another theme, duplicate an existing theme folder, replace item/cell sprites, update ColorData references, assign matching prefabs, and add the new ThemeSetting to the runtime/developer theme list.
+
+9.2 Puzzle Rules and Difficulty
+- Tune board size and color distribution in level JSON.
+- Tune slot pressure using emptyRow and extra-row behavior in SlotManager.
+- Tune level looping via LevelManager (totalLevel, repeatLevelFrom).
+
+9.3 Boosters
+- Booster scripts:
+  Core/Booster/MagicWandBooster.cs
+  Core/Booster/BroomBooster.cs
+  Core/Booster/MagnetBooster.cs
+- Unlock levels and counts are controlled in GameData.
+- UI and popup behavior is configured in GamePlayUI.
+
+9.4 UI and Menus
+- Main UI logic under Script/UI.
+- Popup flow uses VayuPopup system from TheVayuputra Core.
+- Settings, loading, and completion screens can be adjusted from Main scene UI hierarchy.
+
+9.5 Audio
+- Assign clips and tune behavior in SoundManager.
+- Respect player toggles from GameData (music/sfx/vibration).
+
+10. Build and Deployment
+Mobile baseline:
+- Orientation: portrait
+- Target: Android baseline
+- iOS: supported with standard project setup
+
+Before release:
+1. Verify Main scene is in Build Settings.
+2. Test first launch and persistence (level, settings, booster counts).
+3. Validate rewarded/interstitial ad entry points if ads are enabled.
+4. Test safe-area and different aspect ratios.
+5. Test pause/resume and low-memory behavior on devices.
+
+11. Performance and QA Checklist
+- Use compressed textures and atlases for mobile assets.
+- Keep UI overdraw controlled.
+- Profile grid generation and transfer animations on target devices.
+- Regression test after core changes:
+  LevelManager, GridManager, GameplayManager, PlayerInputManager, SlotManager.
+
+12. Troubleshooting
+Issue: Level does not load.
+- Confirm file exists in Resources/Levels with exact naming Level_#.
+- Confirm JSON matches LevelData structure.
+- Confirm totalLevel and repeat settings are valid.
+
+Issue: Cannot save from Level Editor.
+- Check validation text in editor (must show Valid Level).
+- Ensure at least 2 colors are used.
+- Ensure level is not fully empty.
+- Run Generate Shuffle Data if validation says regenerate shuffle data.
+
+Issue: Shuffle view looks inconsistent.
+- In complete view, ensure true layout is final first.
+- Regenerate shuffle data.
+- In shuffle view, you can manually swap two shuffled cells by clicking them.
+
+Issue: Jewel selection or transfer does not work.
+- Check GridCell canSelectCell rules and target cell CanPlaceItem.
+- Verify camera/layer setup for grid and slot cameras.
+- Ensure input is not blocked by LevelManager/Booster flow.
+
+Issue: Camera controls feel wrong.
+- Verify PlayerInputManager camera references and limits setup.
+- Confirm zoom slider setup from GamePlayUI.
+
+Issue: Animations/effects not playing.
+- Confirm DOTween is imported and initialized.
+- Check sprite/material assignments in ThemeSetting and GridItem.
+
+13. Third-Party Software
+See:
+- Assets/TheVayuputra/Documentation/Third-Party Notices.txt
+
+14. Support
+- Email: vayuputra.developer@gmail.com
+- Discord: https://discord.gg/tDmUeJr7CD
+

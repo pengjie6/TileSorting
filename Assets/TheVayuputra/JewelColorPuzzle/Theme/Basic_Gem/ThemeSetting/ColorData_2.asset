@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d48c7fe139b5e0143924a366dcc2cd7b, type: 3}
+  m_Name: ColorData_2
+  m_EditorClassIdentifier: 
+  baseColor: {r: 0.14117648, g: 0.28627452, b: 0.76470596, a: 1}
+  cellSprite: {fileID: 21300000, guid: 30f8440e886521a44bc6ba8287d4d3b5, type: 3}
+  itemSpriteCompleted: {fileID: 21300000, guid: ba683bb7bd9c33848a55c258be9f7699, type: 3}
+  itemSpritePicked: {fileID: 21300000, guid: 9ced8a674b1b7b64ab9c13fa62bb7eaa, type: 3}

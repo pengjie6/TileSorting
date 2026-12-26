@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a7fb0e0ae7ef134186e37ac236a8ad7, type: 3}
+  m_Name: ThemeSetting_ClothButton
+  m_EditorClassIdentifier: Assembly-CSharp:JewelPuzzleGame:ThemeSetting
+  gridCellPrefab: {fileID: 7627209984643038596, guid: 26dd2c5cb3b6820449a37e35e51278a8, type: 3}
+  gridItemPrefab: {fileID: 6759685848239994991, guid: 3174d2ac633f32e4d9ea0e3b936d6b5f, type: 3}
+  colorDataList:
+  - {fileID: 11400000, guid: fd65512cd5bf471468980b9c3754873d, type: 2}
+  - {fileID: 11400000, guid: b6bb9cedac9af31408fd67e3ef92007f, type: 2}
+  - {fileID: 11400000, guid: fb03fad13f7a7594a807d1d531ada838, type: 2}
+  - {fileID: 11400000, guid: cfdfd8cdcd0a1c0438f74c4d0346ce36, type: 2}
+  - {fileID: 11400000, guid: 5e8fda9274f44c845b26a4229cf821d2, type: 2}
+  - {fileID: 11400000, guid: 0d1809311f6ae1e45b26203d1a3ef9fd, type: 2}
+  - {fileID: 11400000, guid: 677d54d701a44454680c3ad1dd18eee8, type: 2}
+  - {fileID: 11400000, guid: b053fcf0221ce0e4fbf0fdd1fac2a511, type: 2}
+  - {fileID: 11400000, guid: 0e6c3033c175f24419f2dfd1929a14b3, type: 2}
+  - {fileID: 11400000, guid: d0206f108df7a82429e44fd5d257638d, type: 2}
+  - {fileID: 11400000, guid: 8261f12c4c4378b44afa78b22cdabe15, type: 2}
+  - {fileID: 11400000, guid: 7437910e23265a34ba653e00175b8a2a, type: 2}
+  - {fileID: 11400000, guid: 09746d0c5505eb44dbf4f29f3d2d5878, type: 2}
+  - {fileID: 11400000, guid: eaf78fa63b09bd046964437d2f97881a, type: 2}
+  - {fileID: 11400000, guid: c0185ec28e3aeec4baa6181bab3cc2b3, type: 2}
+  - {fileID: 11400000, guid: 20eb24bce176d574c8fae634e2ff11f8, type: 2}
+  - {fileID: 11400000, guid: 69eda51331f4a4a489121b019dc57dc1, type: 2}
+  - {fileID: 11400000, guid: da182fdc8c9f2f3439dc87f3d0870f4f, type: 2}
